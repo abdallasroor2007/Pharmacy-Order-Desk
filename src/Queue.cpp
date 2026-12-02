@@ -9,14 +9,21 @@ void Queue::initializeQueue() {
 void Queue::enqueuePrescription(int prescriptionID,string patientName,int medicineID,int quantity) {
 	if (isQueueFull()) {cout << "queue is full" << endl;}
 	else {
+		for (int i = 0; i < count; i++) {
+			int index = (front + i) % 100;
+			if (prescriptions[index].prescriptionID == prescriptionID) {
+				cout << "this prescriptionID already exists" << endl;
+				return;
+			}
+		}
 		if (isQueueEmpty()) { front = 0; }
-		rear = (rear + 1) % 100;
-		prescriptions[rear].prescriptionID = prescriptionID;
-		prescriptions[rear].patientName = patientName;
-		prescriptions[rear].medicineID = medicineID;
-		prescriptions[rear].quantity = quantity;
-		count++;
-		cout << "prescription added successfully" << endl;
+			rear = (rear + 1) % 100;
+			prescriptions[rear].prescriptionID = prescriptionID;
+			prescriptions[rear].patientName = patientName;
+			prescriptions[rear].medicineID = medicineID;
+			prescriptions[rear].quantity = quantity;
+			count++;
+			cout << "prescription added successfully" << endl;
 	}
 }
 void Queue::dequeuePrescription() {
