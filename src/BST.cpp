@@ -108,11 +108,6 @@ void BST::insertBST(Medicine medicine) {
     cout << "Medicine added successfully " << endl;
 }
 
-
-
-
-
-
 void BST::deleteBST(int medicineID) {
     MedicineTreeNode* temp = root;
     MedicineTreeNode* parent = NULL;
