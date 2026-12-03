@@ -52,59 +52,29 @@ void BST::displayInOrder() {
 }
 bool BST::isDuplicateID(int medicineID) {
     MedicineTreeNode* temp = root;
-
-    while (temp != NULL) {
-        if (temp->data.MedicineID == medicineID) {
-            return true;
-        }
-        else if (medicineID < temp->data.MedicineID) {
-            temp = temp->left;
-        }
-        else {
-            temp = temp->right;
-        }
+    while (temp!= NULL) {
+        if (temp->data.MedicineID == medicineID) { return true; }
+        else if (medicineID < temp->data.MedicineID) { temp = temp->left; }
+        else { temp = temp->right; }
     }
     return false;
 }
-void BST::insertBST(Medicine medicine) {
-    ""
 
-    if (isDuplicateID(medicine.MedicineID)) {
-        cout << "Medicine ID already exists " << endl;
-        return;
+MedicineTreeNode* BST::insertBST(MedicineTreeNode* temp, Medicine medicine) {
+    if (temp == NULL) {
+        MedicineTreeNode* newNode = new MedicineTreeNode;
+        newNode->data = medicine;
+        newNode->left = NULL;
+        newNode->right = NULL;
+        return newNode;
     }
-
-    MedicineTreeNode* newNode = new MedicineTreeNode;
-    newNode->data = medicine;
-    newNode->left = NULL;
-    newNode->right = NULL;
-
-    if (root == NULL) {
-        root = newNode;
-        cout << "Medicine added successfully " << endl;
-        return;
+    if (medicine.MedicineID == temp->data.MedicineID) {
+        cout << "MedicineID already exists " << endl;
+        return temp;
     }
-
-    MedicineTreeNode* temp = root;
-
-    while (temp != NULL) {
-        if (medicine.MedicineID < temp->data.MedicineID) {
-            if (temp->left == NULL) {
-                temp->left = newNode;
-                break;
-            }
-            temp = temp->left;
-        }
-        else {
-            if (temp->right == NULL) {
-                temp->right = newNode;
-                break;
-            }
-            temp = temp->right;
-        }
-    }
-
-    cout << "Medicine added successfully " << endl;
+    if (medicine.MedicineID < temp->data.MedicineID) {temp->left = insertBST(temp->left, medicine);}
+    else { temp->right = insertBST(temp->right, medicine); }
+    return temp;
 }
 
 void BST::deleteBST(int medicineID) {
