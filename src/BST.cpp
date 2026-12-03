@@ -86,57 +86,61 @@ void BST::insertBST(Medicine medicine) {
 
 
 
-void BST::deleteBST(int medicineID) {
-    MedicineTreeNode* temp = root;
-    MedicineTreeNode* parent = NULL;
+MedicineTreeNode* getSuccessor(MedicineTreeNode* temp) {
 
-    while (temp != NULL && temp->data.MedicineID != medicineID) {
-        parent = temp;
-        if (medicineID < temp->data.MedicineID) {
-            temp = temp->left;
-        }
-        else {
-            temp = temp->right;
-        }
+    temp = temp->right;
+
+    while (temp != NULL && temp->left != NULL) {
+        temp = temp->left;
     }
 
-    if (temp == NULL) {
-        cout << "Medicine not Found. " << endl;
-        return;
-    }
-
-    if (temp->left != NULL && temp->right != NULL) {
-        MedicineTreeNode* successorParent = temp;
-        MedicineTreeNode* successor = temp->right;
-
-        while (successor->left != NULL) {
-            successorParent = successor;
-            successor = successor->left;
-        }
-
-        temp->data = successor->data;
-        parent = successorParent;
-        temp = successor;
-    }
-
-    MedicineTreeNode* childNode = NULL;
-    if (temp->left != NULL) {
-        childNode = temp->left;
-    }
-    else {
-        childNode = temp->right;
-    }
-
-    if (parent == NULL) {
-        root = childNode;
-    }
-    else if (parent->left == temp) {
-        parent->left = childNode;
-    }
-    else {
-        parent->right = childNode;
-    }
-
-    delete temp;
-    cout << "Medicine deleted successfully " << endl;
+    return temp;
 }
+
+MedicineTreeNode* delNode(MedicineTreeNode* temp, int medicineID) {
+
+    if (temp == NULL)
+        return temp;
+
+    if (medicineID < temp->data.MedicineID)
+        temp->left = delNode(temp->left, medicineID);
+
+    else if (medicineID > temp->data.MedicineID)
+        temp->right = delNode(temp->right, medicineID);
+
+    else {
+
+        if (temp->left == NULL) {
+
+            MedicineTreeNode* newNode = temp->right;
+
+            delete temp;
+
+            return newNode;
+        }
+
+        if (temp->right == NULL) {
+
+            MedicineTreeNode* newNode = temp->left;
+
+            delete temp;
+
+            return newNode;
+        }
+
+        MedicineTreeNode* succ = getSuccessor(temp);
+
+        temp->data = succ->data;
+
+        temp->right = delNode(temp->right, succ->data.MedicineID);
+    }
+
+    return temp;
+}
+
+void BST::deleteBST(int medicineID) {
+
+    root = delNode(root, medicineID);
+}
+
+     
