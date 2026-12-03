@@ -32,10 +32,12 @@ void Queue::dequeuePrescription() {
 		front = -1;
 		rear = -1;
 		count--;
+		cout << "prescription removed successfully" << endl;
 	}
 	else {
 		front = (front + 1) % 100;
 		count--;
+		cout << "prescription removed successfully" << endl;
 	}
 }
 void Queue::peekPrescription() {
