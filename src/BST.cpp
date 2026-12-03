@@ -23,33 +23,23 @@ bool BST::searchBST(MedicineTreeNode* temp,int medicineID) {
     }
     
 }
+void BST::displayInOrder(MedicineTreeNode* temp) {
 
-void inOrderHelper(MedicineTreeNode* temp) {
-
-    if (temp == NULL) {
+    if (temp == NULL)
+    {
         return;
     }
 
-    inOrderHelper(temp->left);
+    displayInOrder(temp->left);
 
     cout << "Medicine ID: " << temp->data.MedicineID << endl;
     cout << "Medicine Name: " << temp->data.MedicineName << endl;
     cout << "Medicine Price: " << temp->data.MedicinePrice << endl;
     cout << "Medicine Quantity: " << temp->data.MedicineQuantity << endl;
-    cout << endl;
 
-    inOrderHelper(temp->right);
+    displayInOrder(temp->right);
 }
 
-void BST::displayInOrder() {
-
-    if (root == NULL) {
-        cout << "No medicines available." << endl;
-        return;
-    }
-
-    inOrderHelper(root);
-}
 bool BST::isDuplicateID(int medicineID) {
     MedicineTreeNode* temp = root;
 
