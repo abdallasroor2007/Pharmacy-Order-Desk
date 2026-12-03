@@ -144,55 +144,7 @@ MedicineTreeNode* delNode(MedicineTreeNode* temp, int medicineID) {
     return temp;
 }
 
-    if (medicine.MedicineID < temp->data.MedicineID) {temp->left = insertBST(temp->left, medicine);}
-    else { temp->right = insertBST(temp->right, medicine); }
-    return temp;
-}
-
-
 void BST::deleteBST(int medicineID) {
 
     root = delNode(root, medicineID);
 }
-
-    if (temp == NULL) {
-        cout << "Medicine not Found. " << endl;
-        return;
-    }
-
-    if (temp->left != NULL && temp->right != NULL) {
-        MedicineTreeNode* successorParent = temp;
-        MedicineTreeNode* successor = temp->right;
-
-        while (successor->left != NULL) {
-            successorParent = successor;
-            successor = successor->left;
-        }
-
-        temp->data = successor->data;
-        parent = successorParent;
-        temp = successor;
-    }
-
-    MedicineTreeNode* childNode = NULL;
-    if (temp->left != NULL) {
-        childNode = temp->left;
-    }
-    else {
-        childNode = temp->right;
-    }
-
-    if (parent == NULL) {
-        root = childNode;
-    }
-    else if (parent->left == temp) {
-        parent->left = childNode;
-    }
-    else {
-        parent->right = childNode;
-    }
-
-    delete temp;
-    cout << "Medicine deleted successfully " << endl;
-}
-
