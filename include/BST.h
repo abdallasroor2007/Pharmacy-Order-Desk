@@ -10,7 +10,7 @@ struct MedicineTreeNode
 struct BST
    {
     MedicineTreeNode* root = nullptr;
-    void insertBST (Medicine medicine);
+    void insertBST (MedicineTreeNode* temp, Medicine medicine);
     bool searchBST (MedicineTreeNode* temp ,int medicineID);
     void deleteBST (int medicineID);
     void displayInOrder(MedicineTreeNode* temp);
