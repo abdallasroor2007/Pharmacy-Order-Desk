@@ -1,11 +1,10 @@
 #pragma once
 #include "Medicine.h"
-int Max_Medicines = 100;
 
-struct Stack
-{
+struct Stack{
+
 Medicine medicines[100];
-int top;
+int top = -1;
 };
    void initializeStack (Stack& s);
    void pushMedicine (Stack& s, Medicine m);
@@ -14,5 +13,4 @@ int top;
    void displayMedicine (Stack s);
    bool isStackEmpty (Stack s);
    bool isStackFull (Stack s);
-
    int StackSize (Stack s);
