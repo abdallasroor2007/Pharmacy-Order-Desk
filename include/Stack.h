@@ -15,3 +15,4 @@ int top = -1;
    bool isStackEmpty (Stack s);
    bool isStackFull (Stack s);
    int StackSize (Stack s);
+
