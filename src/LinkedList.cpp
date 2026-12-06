@@ -55,7 +55,7 @@ int LinkedList::searchMedicine(int id) {
 void LinkedList::updateMedicine(int id, Medicine med) {
 	MedicineNode* temp = head;
 
-	while (temp != NULl) {
+	while (temp != NULL) {
 
 		if (temp->data.MedicineID == id) {
 
@@ -80,7 +80,7 @@ void LinkedList::deleteMedicine(int id) {
 	}
 
 	MedicineNode* temp = head;
-	MedicineNode* prev = NULl;
+	MedicineNode* prev = NULL;
 
 	while (temp != NULL) {
 
