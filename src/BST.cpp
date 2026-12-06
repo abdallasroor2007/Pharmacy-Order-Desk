@@ -62,6 +62,12 @@ MedicineTreeNode* BST::insertBST(MedicineTreeNode* temp, Medicine medicine) {
         cout << "MedicineID already exists " << endl;
         return temp;
     }
+
+    }
+    if (medicine.MedicineID == temp->data.MedicineID) {
+        cout << "MedicineID already exists " << endl;
+        return temp;
+    }
     if (medicine.MedicineID < temp->data.MedicineID) {temp->left = insertBST(temp->left, medicine);}
     else { temp->right = insertBST(temp->right, medicine); }
     return temp;
@@ -78,6 +84,57 @@ MedicineTreeNode* getSuccessor(MedicineTreeNode* temp) {
 
     return temp;
 }
+
+
+
+
+
+
+MedicineTreeNode* getSuccessor(MedicineTreeNode* temp) {
+
+    temp = temp->right;
+
+    while (temp != NULL && temp->left != NULL) {
+        temp = temp->left;
+    }
+
+    return temp;
+}
+
+MedicineTreeNode* delNode(MedicineTreeNode* temp, int medicineID) {
+
+    if (temp == NULL)
+        return temp;
+
+    if (medicineID < temp->data.MedicineID)
+        temp->left = delNode(temp->left, medicineID);
+
+    else if (medicineID > temp->data.MedicineID)
+        temp->right = delNode(temp->right, medicineID);
+
+    else {
+
+        if (temp->left == NULL) {
+
+            MedicineTreeNode* newNode = temp->right;
+
+            delete temp;
+
+            return newNode;
+        }
+
+        if (temp->right == NULL) {
+
+            MedicineTreeNode* newNode = temp->left;
+
+            delete temp;
+
+            return newNode;
+        }
+
+        MedicineTreeNode* succ = getSuccessor(temp);
+
+        temp->data = succ->data;
 
 MedicineTreeNode* delNode(MedicineTreeNode* temp, int medicineID) {
 

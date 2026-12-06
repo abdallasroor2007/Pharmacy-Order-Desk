@@ -1,174 +1,299 @@
-// src/main.cpp - Pharmacy Management System (menu-driven)
 #include <iostream>
-#include <string>
-#include <limits>
-
-#include "../include/Medicine.h"
-#include "../include/LinkedList.h"
-#include "../include/Stack.h"
-#include "../include/Queue.h"
-#include "../include/BST.h"
+#include "Menu.h"
+#include "Medicine.h"
+#include "BST.h"
+#include "LinkedList.h"
+#include "Stack.h"
+#include "Queue.h"
 
 using namespace std;
 
+// Enter Medicine Data
+Medicine readMedicine()
+{
+    Medicine med;
 
-int nextPrescriptionID = 1;
+    cout << "Enter Medicine ID: ";
+    cin >> med.MedicineID;
 
-int readInt(const string& prompt) {
-    int x;
-    while (true) {
-        cout << prompt;
-        if (cin >> x) { cin.ignore(numeric_limits<streamsize>::max(), '\n'); return x; }
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "Invalid input, enter a number.\n";
-    }
+    cout << "Enter Medicine Name: ";
+    cin >> med.MedicineName;
+
+    cout << "Enter Medicine Price: ";
+    cin >> med.MedicinePrice;
+
+    cout << "Enter Medicine Quantity: ";
+    cin >> med.MedicineQuantity;
+
+    return med;
 }
 
-double readDouble(const string& prompt) {
-    double x;
-    while (true) {
-        cout << prompt;
-        if (cin >> x) { cin.ignore(numeric_limits<streamsize>::max(), '\n'); return x; }
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "Invalid input, enter a number.\n";
-    }
+// BST Menu
+void BSTMenu(BST& bst)
+{
+    int choice;
+    int id;
+    Medicine med;
+
+    do
+    {
+        cout << "\n----- BST Menu -----\n";
+        cout << "1. Insert Medicine\n";
+        cout << "2. Search Medicine\n";
+        cout << "3. Delete Medicine\n";
+        cout << "4. Display InOrder\n";
+        cout << "0. Back\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch (choice)
+        {
+        case 1:
+            med = readMedicine();
+            bst.root = bst.insertBST(bst.root, med);
+            break;
+
+        case 2:
+            cout << "Enter Medicine ID: ";
+            cin >> id;
+            bst.searchBST(bst.root, id);
+            break;
+
+        case 3:
+            cout << "Enter Medicine ID: ";
+            cin >> id;
+            bst.deleteBST(id);
+            break;
+
+        case 4:
+            bst.displayInOrder(bst.root);
+            break;
+
+        case 0:
+            break;
+
+        default:
+            cout << "Invalid choice\n";
+        }
+
+    } while (choice != 0);
 }
 
-string readLine(const string& prompt) {
-    string s;
-    cout << prompt;
-    getline(cin, s);
-    return s;
+// Linked List Menu
+void LinkedListMenu(LinkedList& list)
+{
+    int choice;
+    int id;
+    Medicine med;
+
+    do
+    {
+        cout << "\n----- Linked List Menu -----\n";
+        cout << "1. Insert Medicine\n";
+        cout << "2. Display Medicines\n";
+        cout << "3. Search Medicine\n";
+        cout << "4. Update Medicine\n";
+        cout << "5. Delete Medicine\n";
+        cout << "0. Back\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch (choice)
+        {
+        case 1:
+            med = readMedicine();
+            list.insertMedicine(med);
+            break;
+
+        case 2:
+            list.displayMedicines();
+            break;
+
+        case 3:
+            cout << "Enter Medicine ID: ";
+            cin >> id;
+            list.searchMedicine(id);
+            break;
+
+        case 4:
+            cout << "Enter Medicine ID: ";
+            cin >> id;
+            med = readMedicine();
+            list.updateMedicine(id, med);
+            break;
+
+        case 5:
+            cout << "Enter Medicine ID: ";
+            cin >> id;
+            list.deleteMedicine(id);
+            break;
+
+        case 0:
+            break;
+
+        default:
+            cout << "Invalid choice\n";
+        }
+
+    } while (choice != 0);
 }
 
-// keep list + BST synchronized
-void addToInventory(const Medicine& m) {
-    insertMedicine(m);
-    insertBST(m);
+// Stack Menu
+void StackMenu(Stack& s)
+{
+    int choice;
+    Medicine med;
+
+    do
+    {
+        cout << "\n----- Stack Menu -----\n";
+        cout << "1. Push Medicine\n";
+        cout << "2. Pop Medicine\n";
+        cout << "3. Peek Medicine\n";
+        cout << "4. Display Stack\n";
+        cout << "0. Back\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch (choice)
+        {
+        case 1:
+            med = readMedicine();
+            pushMedicine(s, med);
+            break;
+
+        case 2:
+            popMedicine(s);
+            break;
+
+        case 3:
+            peekMedicine(s);
+            break;
+
+        case 4:
+            displayMedicine(s);
+            break;
+
+        case 0:
+            break;
+
+        default:
+            cout << "Invalid choice\n";
+        }
+
+    } while (choice != 0);
 }
 
-void loadInitialData() {
-    Medicine data[10] = {
-        { 101, "Panadol", 50, 20 },{ 102, "Brufen", 35, 15 },
-        { 103, "Cataflam", 45, 10 },{ 104, "Strepsils", 55, 18 },
-        { 105, "Voltaren", 65, 0 },{ 106, "Bronchicum", 80, 5 },
-        { 107, "Amoclan", 75, 12 },{ 108, "Zyrtec", 60, 10 },
-        { 109, "Flagyl", 40, 15 },{ 110, "Betadine", 40, 8 }
-    };
-    for (int i = 0; i < 10; i++) addToInventory(data[i]);
+// Queue Menu
+void QueueMenu(Queue& q)
+{
+    int choice;
+    int prescriptionID;
+    int medicineID;
+    int quantity;
+    string patientName;
+
+    do
+    {
+        cout << "\n----- Queue Menu -----\n";
+        cout << "1. Add Prescription\n";
+        cout << "2. Remove Prescription\n";
+        cout << "3. Peek Prescription\n";
+        cout << "4. Display Queue\n";
+        cout << "0. Back\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch (choice)
+        {
+        case 1:
+            cout << "Enter Prescription ID: ";
+            cin >> prescriptionID;
+
+            cout << "Enter Patient Name: ";
+            cin >> patientName;
+
+            cout << "Enter Medicine ID: ";
+            cin >> medicineID;
+
+            cout << "Enter Quantity: ";
+            cin >> quantity;
+
+            q.enqueuePrescription(prescriptionID, patientName,
+                medicineID, quantity);
+            break;
+
+        case 2:
+            q.dequeuePrescription();
+            break;
+
+        case 3:
+            q.peekPrescription();
+            break;
+
+        case 4:
+            q.displayQueue();
+            break;
+
+        case 0:
+            break;
+
+        default:
+            cout << "Invalid choice\n";
+        }
+
+    } while (choice != 0);
 }
 
-void addMedicine() {
-    Medicine m;
-    m.medicineID = readInt("Medicine ID: ");
-    if (isDuplicateID(m.medicineID)) { cout << "ID already exists.\n"; return; }
-    m.medicineName = readLine("Name: ");
-    m.medicinePrice = readDouble("Price (EGP): ");
-    m.medicineQuantity = readInt("Quantity: ");
-    if (m.medicinePrice < 0 || m.medicineQuantity < 0) { cout << "Negative values not allowed.\n"; return; }
-    addToInventory(m);
-    cout << "Medicine added.\n";
-}
+// Main Menu
+void mainMenu()
+{
+    BST bst;
+    LinkedList list;
+    Stack s;
+    Queue q;
 
-void searchForMedicine() {
-    int id = readInt("Medicine ID: ");
-    Medicine* m = getMedicine(id);
-    if (m) cout << m->medicineID << " | " << m->medicineName << " | "
-        << m->medicinePrice << " EGP | Qty: " << m->medicineQuantity << "\n";
-    else   cout << "Medicine not found.\n";
-}
-
-void updateAMedicine() {
-    int id = readInt("Medicine ID to update: ");
-    if (!searchMedicine(id)) { cout << "Medicine not found.\n"; return; }
-    Medicine m;
-    m.medicineID = id;
-    m.medicineName = readLine("New name: ");
-    m.medicinePrice = readDouble("New price: ");
-    m.medicineQuantity = readInt("New quantity: ");
-    if (m.medicinePrice < 0 || m.medicineQuantity < 0) { cout << "Negative values not allowed.\n"; return; }
-    updateMedicine(id, m);
-    deleteBST(id);
-    insertBST(m);
-    cout << "Medicine updated.\n";
-}
-
-void deleteAMedicine() {
-    int id = readInt("Medicine ID to delete: ");
-    if (!searchMedicine(id)) { cout << "Medicine not found.\n"; return; }
-    deleteMedicine(id);
-    deleteBST(id);
-    cout << "Medicine deleted.\n";
-}
-
-void addPrescription() {
-    if (isQueueFull()) { cout << "Queue is full.\n"; return; }
-    string patient = readLine("Patient name: ");
-    int medID = readInt("Medicine ID: ");
-    int qty = readInt("Quantity: ");
-    if (qty <= 0) { cout << "Quantity must be > 0.\n"; return; }
-    if (!searchBST(medID)) { cout << "Medicine ID doesn't exist.\n"; return; }
-    enqueuePrescription(nextPrescriptionID, patient, medID, qty);
-    cout << "Prescription #" << nextPrescriptionID << " added.\n";
-    nextPrescriptionID++;
-}
-
-void processPrescription() {
-    if (isQueueEmpty()) { cout << "No prescriptions.\n"; return; }
-    Prescription p = peekPrescription();
-    Medicine* found = getMedicine(p.medicineID);
-
-    if (!found) {
-        cout << "Rejected: medicine not found.\n";
-    }
-    else if (found->medicineQuantity < p.quantity) {
-        cout << "Rejected: only " << found->medicineQuantity << " in stock.\n";
-    }
-    else {
-        Medicine m = *found;               // copy
-        m.medicineQuantity -= p.quantity;
-        updateMedicine(m.medicineID, m);
-        deleteBST(m.medicineID);
-        insertBST(m);
-
-        Medicine dispensed = m;
-        dispensed.medicineQuantity = p.quantity;
-        if (!isStackFull()) pushMedicine(dispensed);
-        cout << "Processed #" << p.prescriptionID << ": " << p.quantity
-            << " x " << m.medicineName << " for " << p.patientName << ".\n";
-    }
-    dequeuePrescription();
-}
-
-int main() {
-    initializeStack();
-    initializeQueue();
-    loadInitialData();
+    initializeStack(s);
+    q.initializeQueue();
 
     int choice;
-    do {
-        cout << "\n===== Pharmacy Management System =====\n"
-            << "1. Add Medicine\n2. Display Medicines\n3. Search Medicine\n"
-            << "4. Update Medicine\n5. Delete Medicine\n6. Add Prescription\n"
-            << "7. Process Prescription\n8. Display Prescription Queue\n"
-            << "9. Display Recently Dispensed Medicines\n10. Exit\n";
-        choice = readInt("Choice: ");
 
-        switch (choice) {
-        case 1:  addMedicine(); break;
-        case 2:  displayMedicines(); break;
-        case 3:  searchForMedicine(); break;
-        case 4:  updateAMedicine(); break;
-        case 5:  deleteAMedicine(); break;
-        case 6:  addPrescription(); break;
-        case 7:  processPrescription(); break;
-        case 8:  displayQueue(); break;
-        case 9:  displayStack(); break;
-        case 10: cout << "Goodbye!\n"; break;
-        default: cout << "Invalid choice.\n";
+    do
+    {
+        cout << "\n===== Pharmacy Order Desk =====\n";
+        cout << "1. BST\n";
+        cout << "2. Linked List\n";
+        cout << "3. Stack\n";
+        cout << "4. Queue\n";
+        cout << "0. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch (choice)
+        {
+        case 1:
+            BSTMenu(bst);
+            break;
+
+        case 2:
+            LinkedListMenu(list);
+            break;
+
+        case 3:
+            StackMenu(s);
+            break;
+
+        case 4:
+            QueueMenu(q);
+            break;
+
+        case 0:
+            cout << "Thank you for using Pharmacy Order Desk\n";
+            break;
+
+        default:
+            cout << "Invalid choice\n";
         }
-    } while (choice != 10);
-    return 0;
+
+    } while (choice != 0);
 }
