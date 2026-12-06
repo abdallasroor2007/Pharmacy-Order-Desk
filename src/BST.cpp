@@ -106,3 +106,52 @@ void BST::insertBST(Medicine medicine) {
 
     cout << "Medicine added successfully " << endl;
 }
+void preOrderHelper(MedicineTreeNode* temp) {
+    if (temp == NULL) {
+        return;
+    }
+
+    // Root -> Left -> Right
+    cout << "Medicine ID: " << temp->data.MedicineID << endl;
+    cout << "Medicine Name: " << temp->data.MedicineName << endl;
+    cout << "Medicine Price: " << temp->data.MedicinePrice << endl;
+    cout << "Medicine Quantity: " << temp->data.MedicineQuantity << endl;
+    cout << endl;
+
+    preOrderHelper(temp->left);
+    preOrderHelper(temp->right);
+}
+
+void BST::displayPreOrder() {
+    if (root == NULL) {
+        cout << "No medicines available." << endl;
+        return;
+    }
+
+    preOrderHelper(root);
+}
+
+void postOrderHelper(MedicineTreeNode* temp) {
+    if (temp == NULL) {
+        return;
+    }
+
+    // Left -> Right -> Root
+    postOrderHelper(temp->left);
+    postOrderHelper(temp->right);
+
+    cout << "Medicine ID: " << temp->data.MedicineID << endl;
+    cout << "Medicine Name: " << temp->data.MedicineName << endl;
+    cout << "Medicine Price: " << temp->data.MedicinePrice << endl;
+    cout << "Medicine Quantity: " << temp->data.MedicineQuantity << endl;
+    cout << endl;
+}
+
+void BST::displayPostOrder() {
+    if (root == NULL) {
+        cout << "No medicines available." << endl;
+        return;
+    }
+
+    postOrderHelper(root);
+}
