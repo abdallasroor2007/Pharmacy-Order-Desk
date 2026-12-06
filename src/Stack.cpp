@@ -2,10 +2,7 @@
 #include <iostream>
 using namespace std;
 
-void initializeStack (Stack& s)
-{
-    s.top = -1;
-}
+
 void pushMedicine (Stack& s, Medicine m)
 {
     if (isStackFull(s))
@@ -63,10 +60,11 @@ bool isStackEmpty (Stack s)
 }
 bool isStackFull (Stack s)
 {
-    return (s.top == 99);
+    return (s.top == Size - 1);
 }
 int StackSize (Stack s)
 {
     return (s.top + 1);
 }
+
 

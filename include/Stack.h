@@ -1,12 +1,13 @@
 #pragma once
 #include "Medicine.h"
 
+const int Size = 100;
+
 struct Stack{
 
-Medicine medicines[100];
+Medicine medicines[Size];
 int top = -1;
 };
-   void initializeStack (Stack& s);
    void pushMedicine (Stack& s, Medicine m);
    void popMedicine (Stack& s);
    void peekMedicine (Stack s);
@@ -14,3 +15,4 @@ int top = -1;
    bool isStackEmpty (Stack s);
    bool isStackFull (Stack s);
    int StackSize (Stack s);
+
