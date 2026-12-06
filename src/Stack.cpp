@@ -2,7 +2,7 @@
 #include <iostream>
 using namespace std;
 
-void intitializeStack (Stack& s)
+void initializeStack (Stack& s)
 {
     s.top = -1;
 }
@@ -40,7 +40,7 @@ void peekMedicine (Stack s)
     cout<<"Medicine Price:"<< s.medicines[s.top].medicinePrice<<"\n";
     cout<<"Medicine Quantity:"<< s.medicines[s.top].medicineQuantity<<"\n";
 }
-void displayStack (Stack s)
+void displayMedicine (Stack s)
 {
     if (isStackEmpty(s))
     {
@@ -64,20 +64,12 @@ bool isStackEmpty (Stack s)
 }
 bool isStackFull (Stack s)
 {
-    return (s.top == 99)
+    return (s.top == 99);
 }
 int StackSize (Stack s)
 {
     return (s.top + 1)
 }
-
-
-
-
-
-
-
-
 
 #include <iostream>
 #include "BST.h"
@@ -291,4 +283,6 @@ int main() {
     } while (choice != 0);
 
     return 0;
+}
+    return (s.top + 1);
 }

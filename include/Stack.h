@@ -1,5 +1,6 @@
 #pragma once
 #include "Medicine.h"
+int Max_Medicines = 100;
 
 struct Stack
 {

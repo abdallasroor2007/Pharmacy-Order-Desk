@@ -10,12 +10,12 @@ struct MedicineTreeNode
 struct BST
    {
     MedicineTreeNode* root = nullptr;
-    void insertBST (Medicine medicine);
-    bool searchBST (int medicineID);
+    MedicineTreeNode* insertBST (MedicineTreeNode* temp, Medicine medicine);
+    bool searchBST (MedicineTreeNode* temp ,int medicineID);
     void deleteBST (int medicineID);
-    void displayInOrder();
-    void displayPreOrder();
-    void displayPostOrder();
+    void displayInOrder(MedicineTreeNode* temp);
+    void displayPreOrder(MedicineTreeNode* temp);
+    void displayPostOrder(MedicineTreeNode* temp);
     bool isDuplicateID (int medicineID);
    };
 
