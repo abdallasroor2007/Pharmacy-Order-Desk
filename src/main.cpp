@@ -51,7 +51,6 @@ int main() {
     Stack stack;
 
     queue.initializeQueue();
-    initializeStack(stack);
 
     int choice;
 
@@ -219,13 +218,20 @@ int main() {
                 break;
             }
 
+            if (isStackFull(stack)) {
+                cout << "Stack is full. Cannot process prescription." << endl;
+                break;
+
+            }
+
             Prescription p = queue.prescriptions[queue.front];
 
             MedicineNode* medNode = findMedicine(list, p.medicineID);
             MedicineTreeNode* bstNode = findBSTMedicine(tree, p.medicineID);
 
             if (medNode == NULL || bstNode == NULL) {
-                cout << "Medicine not Found." << endl;
+                cout << "Medicine not Found. Prescription will be removed." << endl;
+                queue.dequeuePrescription();
                 break;
             }
 
