@@ -2,10 +2,7 @@
 #include <iostream>
 using namespace std;
 
-void initializeStack (Stack& s)
-{
-    s.top = -1;
-}
+
 void pushMedicine (Stack& s, Medicine m)
 {
     if (isStackFull(s))
@@ -24,7 +21,7 @@ if (isStackEmpty(s))
     cout<<"Stack is Empty! No medicine to remove"<<"\n";
     return;
 }
-   cout<<"Removed Medicine:"<< s.medicines[s.top].medicineName<<"\n";
+   cout<<"Removed Medicine:"<< s.medicines[s.top].MedicineName<<"\n";
    s.top--;
 }
 void peekMedicine (Stack s)
@@ -35,10 +32,10 @@ void peekMedicine (Stack s)
         return;
     }
     cout<<"Most recently dispenced medicine"<<"\n";
-    cout<<"Medicine ID:"<< s.medicines[s.top].medicineID<<"\n";
-    cout<<"Medicine Name:"<< s.medicines[s.top].medicineName<<"\n";
-    cout<<"Medicine Price:"<< s.medicines[s.top].medicinePrice<<"\n";
-    cout<<"Medicine Quantity:"<< s.medicines[s.top].medicineQuantity<<"\n";
+    cout<<"Medicine ID:"<< s.medicines[s.top].MedicineID<<"\n";
+    cout<<"Medicine Name:"<< s.medicines[s.top].MedicineName<<"\n";
+    cout<<"Medicine Price:"<< s.medicines[s.top].MedicinePrice<<"\n";
+    cout<<"Medicine Quantity:"<< s.medicines[s.top].MedicineQuantity<<"\n";
 }
 void displayMedicine (Stack s)
 {
@@ -51,11 +48,10 @@ void displayMedicine (Stack s)
     
     for (int i =s.top; i >= 0; i--)
     {
-        cout<<"Medicine ID:"<< s.medicines[i].medicineID<<"\n";
-        cout<<"Medicine ID:"<< s.medicines[i].medicineID<<"\n";
-        cout<<"Medicine Name:"<< s.medicines[i].medicineName<<"\n";
-        cout<<"Medicine Price:"<< s.medicines[i].medicinePrice<<"\n";
-        cout<<"Medicine Quantity:"<< s.medicines[i].medicineQuantity<<"\n";
+        cout<<"Medicine ID:"<< s.medicines[i].MedicineID<<"\n";
+        cout<<"Medicine Name:"<< s.medicines[i].MedicineName<<"\n";
+        cout<<"Medicine Price:"<< s.medicines[i].MedicinePrice<<"\n";
+        cout<<"Medicine Quantity:"<< s.medicines[i].MedicineQuantity<<"\n";
     }
 }
 bool isStackEmpty (Stack s)
@@ -64,9 +60,11 @@ bool isStackEmpty (Stack s)
 }
 bool isStackFull (Stack s)
 {
-    return (s.top == 99);
+    return (s.top == Size - 1);
 }
 int StackSize (Stack s)
 {
     return (s.top + 1);
 }
+
+
