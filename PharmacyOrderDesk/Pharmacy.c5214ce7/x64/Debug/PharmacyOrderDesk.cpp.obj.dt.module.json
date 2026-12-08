@@ -3,7 +3,7 @@
     "revision": 0,
     "rules": [
         {
-            "primary-output": "Pharmacy.c5214ce7\\x64\\Debug\\PharmacyOrderDesk.obj",
+            "primary-output": "Pharmacy.c5214ce7\\x64\\Debug\\PharmacyOrderDesk.cpp.obj.dt.obj",
             "outputs": [
                 "Pharmacy.c5214ce7\\x64\\Debug\\PharmacyOrderDesk.cpp.obj.dt.module.json",
                 "Pharmacy.c5214ce7\\x64\\Debug\\PharmacyOrderDesk.cpp.obj.dt.d.json"
