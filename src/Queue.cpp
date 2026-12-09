@@ -1,11 +1,6 @@
 #include<iostream>
 #include"Queue.h"
 using namespace std;
-void Queue::initializeQueue() {
-	front = -1;
-	rear = -1;
-	count = 0;
-}
 void Queue::enqueuePrescription(int prescriptionID,string patientName,int medicineID,int quantity) {
 	if (isQueueFull()) {cout << "queue is full" << endl;}
 	else {
