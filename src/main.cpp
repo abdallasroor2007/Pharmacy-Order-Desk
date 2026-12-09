@@ -50,8 +50,6 @@ int main() {
     Queue queue;
     Stack stack;
 
-    queue.initializeQueue();
-
     int choice;
 
     cout << "Welcome to Pharmacy Order Desk!" << endl;
