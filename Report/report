@@ -1,0 +1,238 @@
+Pharmacy Order Desk
+
+
+Project title : Pharmacy Order Desk
+
+Course Name : CS212 – Data Structures
+
+College : Information Technology
+
+University : Misr University for Science and Technology
+
+Team Members :
+
+Jana Moahmed Walid - 200069077
+
+Logine Hisham Muhammed - 200074667
+
+Maha Wael Abdelaziz - 200067943
+
+Eman Mostafa Abdelaziz - 200081560
+
+Farida Sameh Mostafa - 200075083
+
+Abdalla Salama Ahmed - 20007218
+
+
+Problem Definition :
+
+Pharmacies need to keep track of their medicine stock, handle incoming prescriptions in the order they arrive, and update quantities when medicines are dispensed. Doing this manually is slow and error-prone, and it becomes harder as the number of medicines grows. This project provides a console-based system that manages medicine records, a queue of prescriptions, and a history of dispensed medicines, using data structures implemented manually in C++ without the STL.
+
+
+Objectives :
+To implement core data structures (Stack, Queue, Linked List, and Binary Search Tree) manually in C++.
+To store and manage medicine records with unique IDs and prevent duplicate entries.
+To process prescriptions in first-in, first-out order and update stock automatically.
+To keep a record of recently dispensed medicines using a stack.
+
+
+Scope :
+The system supports ten menu operations: adding, displaying, searching, updating, and deleting medicines; adding, displaying, and processing prescriptions; viewing recently dispensed medicines; and exiting. The system runs in the console and stores data in memory only. It does not include a graphical interface, a database, or persistent file storage.
+
+
+Task Distribution and Member Contributions
+
+Jana Mohamed Walid : Jana built the Stack, which stores the medicines that have been dispensed. She wrote the functions that push a medicine onto the top, pop the top medicine, peek at it, display the whole stack, check whether it is empty or full, and return its size.
+
+Logine Hisham Mohamed : Logine created the Medicine structure, which holds each medicine's ID, name, price, and quantity. She also wrote the Linked List functions to insert a medicine and display all medicines. In addition, she wrote the BST search function, which finds a medicine by its ID using recursion.
+
+Maha Wael Abdelaziz : Maha built the Queue, which holds prescriptions. She wrote the functions to add a prescription, remove one, look at the first one, display the queue, check if it is empty or full, and return its size. She also wrote the BST functions that check for a duplicate ID and insert a new medicine into the tree.
+
+Eman Mostafa Abdelaziz : Eman wrote the main menu in main.cpp and connected all the parts of the program together. She also wrote the recursive function that deletes a medicine from the BST.
+
+Farida Sameh Mostafa : Farida wrote the Update and Delete functions for the Linked List. She also wrote the function that displays the BST in ascending order by ID, which is the in-order traversal.
+
+Abdalla Salama Ahmed : Abdalla wrote the two BST display functions. One shows the medicines in pre-order, and the other shows them in post-order. Both functions call themselves recursively to visit each node.
+
+
+Data Model
+
+The system uses four main data structures to store and manage the pharmacy's information.
+Medicine Record: Each medicine is stored as one record with four fields: Medicine ID, Medicine Name, Medicine Price, and Medicine Quantity. The ID is unique, so no two medicines can share the same ID.
+Prescription Record: Each prescription is stored with four fields: Prescription ID, Patient Name, Medicine ID, and Quantity. The Medicine ID links the prescription to a medicine in the inventory.
+Inventory Storage: Medicine records are kept in two structures at the same time. A Linked List stores them in the order they were added, and a Binary Search Tree stores them sorted by Medicine ID so they can be searched quickly. Both structures always hold the same medicines, so any change to a medicine is applied to both.
+Dispensed Medicines: When a prescription is processed, the dispensed medicine is stored in a Stack, so the most recently dispensed medicine is always on top.
+
+
+Explanation of Data Structures
+
+Stack : A Stack follows the Last In, First Out (LIFO) rule, meaning the last item added is the first one removed. In this project, it stores the medicines that have been dispensed, so the most recent one is always on top and can be displayed easily. The Stack is implemented with an array and a "top" index that tracks the current position.
+Queue : A Queue follows the First In, First Out (FIFO) rule, meaning the first item added is the first one processed. In this project, it stores prescriptions in the order they arrive, so the oldest prescription is always handled first. The Queue is implemented as a circular array with a maximum capacity of 100 prescriptions. Using a circular array allows space at the front to be reused after dequeuing, so the array does not need to shift items.
+Linked List : A Linked List is a chain of nodes, where each node stores a medicine's data and a pointer to the next node. In this project, it keeps the medicine records in the order they were added. It is useful for displaying all medicines and for deleting or updating a record, because nodes can be removed without moving other items.
+Binary Search Tree (BST) : A BST is a tree where each node has at most two children. Smaller IDs are placed on the left and larger IDs on the right. In this project, the BST stores medicines by their ID, which makes searching faster than checking every record one by one when the tree is balanced. Because the tree is not balanced, the worst-case search time is the same as a linear search. The BST also prevents duplicate IDs during insertion.
+
+
+Why Each Structure Was Chosen
+
+Stack : A Stack was chosen because the system needs to show the most recently dispensed medicines first. The LIFO rule matches this need, since the last medicine dispensed is always on top and can be read or removed in constant time.
+Queue : A Queue was chosen because prescriptions must be processed in the order they arrive. The FIFO rule ensures that the oldest prescription is handled first, which is how a pharmacy normally serves patients. A circular array was used so that the space freed by dequeuing can be reused without shifting the remaining prescriptions.
+Linked List : A Linked List was chosen to store medicine records because it can grow or shrink as needed and does not require a fixed size. It also makes insertion, update, and deletion simple, since nodes can be added or removed by changing a few pointers.
+Binary Search Tree : A BST was chosen because the system often needs to find a medicine by its ID. Storing medicines in sorted order by ID allows the search to skip large parts of the data at each step, and it also makes duplicate ID checks efficient.
+
+
+Operations and Algorithms
+
+Stack Operations : Push adds a dispensed medicine at the top after checking that the stack is not full. It increments the top index and stores the medicine there. Pop removes the top medicine by decrementing the top index, and it displays the name of the removed medicine. Peek returns the top medicine without changing the index. Display prints the medicines from the top down to the bottom. isStackEmpty and isStackFull check whether the top index is -1 or has reached the last position, and StackSize returns the top index plus one. The read-only functions receive the stack by value, which copies the whole array on each call.
+Queue Operations : The Queue uses front and rear indexes that wrap around the array using the modulo operator, so it behaves as a circular structure. Enqueue first checks that the queue is not full and that the prescription ID is not already in the queue, then moves the rear index forward and stores the prescription. Dequeue checks that the queue is not empty, removes the item at the front, and moves the front index forward. Peek and Display read items from the front without removing them. Size is tracked with a counter that increases on enqueue and decreases on dequeue.
+Linked List Operations : Insert adds a new node at the end of the list by walking to the last node and linking the new node after it. Display walks from the head to the end and prints each medicine. Linear Search checks each node one by one until it finds the matching ID or reaches the end. Update first searches for the medicine by ID, then changes its name, price, and quantity if it is found. Delete searches for the node, then links the previous node to the next node to remove it. The code handles the cases where the node is the first, the middle, or the last one, and where the list is empty.
+Binary Search Tree Operations : Insert compares the new ID with the current node's ID, moving left if it is smaller and right if it is larger, until it reaches an empty position. If the ID already exists, the insertion is stopped. Recursive Search follows the same comparison path: it returns the node if the ID matches, or continues searching in the left or right subtree. The duplicate check uses the same search logic. Display In-Order visits the left subtree, then the current node, then the right subtree, which prints the medicines in ascending ID order. Pre-Order visits the current node first, then the left and right subtrees. Post-Order visits the left and right subtrees first, then the current node. Delete finds the node and removes it, handling the cases of no child, one child, and two children.
+Main Program Workflow : The main menu calls these functions based on the user's choice. Adding a medicine checks the BST for a duplicate ID, then inserts the medicine into both the Linked List and the BST. Processing a prescription takes the front item from the Queue, reduces the quantity in both the Linked List and the BST, and pushes the dispensed medicine onto the Stack.
+Application Workflowc
+
+When the program starts, it displays the main menu with ten options. The user chooses an option by typing its number, and the program runs the matching function. After each operation finishes, the menu is shown again until the user chooses Exit.
+The workflow connects the data structures as follows. When a medicine is added, the program first checks the BST to make sure the ID is not already used. If the ID is new, the medicine is stored in the Linked List and in the BST at the same time, so both structures always hold the same records. Search, update, and delete follow a similar pattern: the medicine is located by its ID, and the change is applied to both structures.
+Prescriptions follow a different path. When a prescription is added, the program checks that the medicine exists and that the requested quantity is valid, then places the prescription at the end of the Queue. The Queue keeps prescriptions in the order they arrive. When a prescription is processed, the program takes the first one from the front of the Queue and reduces the medicine's quantity in both the Linked List and the BST. The dispensed medicine is then pushed onto the Stack. If the medicine no longer exists by the time the prescription is processed, the prescription is removed from the Queue without changing any stock.
+The Stack records the history of dispensed medicines. The Display Recently Dispensed Medicines option reads the Stack from the top down, so the most recent medicines are shown first.
+The program stores all data in memory while it is running. When the user exits, the data is not saved, so the records start empty the next time the program runs.
+
+
+Big-O Analysis
+
+In this analysis, n is the number of medicines or prescriptions, and h is the height of the BST. In the best and average cases, h is about log n. In the worst case, when medicines are added in sorted order, h equals n, because the tree is not balanced.
+Stack : Push, pop, peek, isStackEmpty, isStackFull, and StackSize all take O(1) time, since they only change or read the top index. Displaying the stack takes O(n) time, because every dispensed medicine is printed.
+Queue : Enqueue takes O(n) time, because it checks every existing prescription for a duplicate ID before adding the new one. Dequeue, peek, isQueueEmpty, isQueueFull, and queueSize take O(1) time. Displaying the queue takes O(n) time.
+Linked List : Insert takes O(n) time, because it must walk to the end of the list. Display takes O(n) time. The linear search (findMedicine) takes O(n) time. Update and delete each take O(n) time, because they must first find the node.
+Binary Search Tree : Search (searchBST), duplicate check (isDuplicateID), insert (insertBST), and delete (deleteBST) each take O(h) time, which is O(log n) on average and O(n) in the worst case. The three traversals (In-Order, Pre-Order, and Post-Order) each visit every node once, so they take O(n) time.
+
+Menu Operations:
+Add Medicine: O(n) in the worst case. The BST duplicate check and insertion take O(h), and the Linked List insertion takes O(n).
+Display All Medicines: O(n).
+Search Medicine: O(h).
+Update Medicine: O(n). The linear search takes O(n), the Linked List update takes O(n), and the BST lookup takes O(h).
+Delete Medicine: O(n). The linear search and the Linked List deletion each take O(n), and the BST deletion takes O(h).
+Add Prescription: O(n). The linear search and the duplicate ID check each take O(n).
+Display Prescriptions: O(n).
+Process Prescription: O(n). The linear search takes O(n), and the BST lookup, stack push, and queue dequeue take O(h), O(1), and O(1).
+Display Recently Dispensed Medicines: O(n).
+
+
+Code Snippets
+
+The following snippets show the core logic of the main operations. They are copied from the source files without changes.
+
+Stack Push (Stack.cpp) :
+void pushMedicine (Stack& s, Medicine m)
+{
+    if (isStackFull(s))
+    {
+        cout<<"Stack is full! can't add more medicines"<<"\n";
+        return;
+    }
+    s.top++;
+    s.medicines[s.top] = m;
+    cout<<"Medicine added to stack successfully"<<"\n";
+}
+-----
+Queue Enqueue with Duplicate Check (Queue.cpp):
+void Queue::enqueuePrescription(int prescriptionID,string patientName,int medicineID,int quantity) {
+	if (isQueueFull()) {cout << "queue is full" << endl;}
+	else {
+		for (int i = 0; i < count; i++) {
+			int index = (front + i) % 100;
+			if (prescriptions[index].prescriptionID == prescriptionID) {
+				cout << "this prescriptionID already exists" << endl;
+				return;
+			}
+		}
+		if (isQueueEmpty()) { front = 0; }
+			rear = (rear + 1) % 100;
+			prescriptions[rear].prescriptionID = prescriptionID;
+			prescriptions[rear].patientName = patientName;
+			prescriptions[rear].medicineID = medicineID;
+			prescriptions[rear].quantity = quantity;
+			count++;
+			cout << "prescription added successfully" << endl;
+	}
+}
+-----
+Recursive BST Insert (BST.cpp):
+MedicineTreeNode* BST::insertBST(MedicineTreeNode* temp, Medicine medicine) {
+    if (temp == NULL) {
+        MedicineTreeNode* newNode = new MedicineTreeNode;
+        newNode->data = medicine;
+        newNode->left = NULL;
+        newNode->right = NULL;
+        return newNode;
+    }
+    if (medicine.MedicineID == temp->data.MedicineID) {
+        cout << "MedicineID already exists " << endl;
+        return temp;
+    }
+
+    if (medicine.MedicineID < temp->data.MedicineID) {temp->left = insertBST(temp->left, medicine);}
+    else { temp->right = insertBST(temp->right, medicine); }
+    return temp;
+}
+-----
+Process Prescription (main.cpp, excerpt):
+case 8: {
+    // ... empty queue and full stack checks ...
+
+    Prescription p = queue.prescriptions[queue.front];
+
+    MedicineNode* medNode = findMedicine(list, p.medicineID);
+    MedicineTreeNode* bstNode = findBSTMedicine(tree, p.medicineID);
+
+    // ... medicine not found and insufficient stock checks ...
+
+    Medicine dispensedMedicine = medNode->data;
+
+    medNode->data.MedicineQuantity -= p.quantity;
+    bstNode->data.MedicineQuantity -= p.quantity;
+
+    dispensedMedicine.MedicineQuantity = p.quantity;
+
+    pushMedicine(stack, dispensedMedicine);
+
+    queue.dequeuePrescription();
+    break;
+}
+-----
+
+
+Test Cases and Results
+
+No	Operation	Input	Expected Result	Actual Result	Status
+1	Add medicine	ID 101, Panadol, 50, 20	Medicine is added	Medicine added successfully	Pass
+2	Add duplicate ID	ID 104	Rejected	Medicine ID already exists	Pass
+3	Display all medicines	Option 2	All medicines listed	Medicines listed with their details	Pass
+4	Search existing medicine	ID 101	Medicine found	Medicine Found	Pass
+5	Update medicine	ID 103, new values	Medicine updated	Medicine Updated Successfully	Pass
+6	Delete medicine	ID 105	Medicine deleted	Medicine Deleted Successfully	Pass
+7	Add prescription	Prescription 1, Medicine 103, qty 9	Prescription added	prescription added successfully	Pass
+8	Add prescription with quantity above stock	Medicine 103, qty 51	Rejected	Invalid quantity	Pass
+9	Display prescriptions	Option 7	Queued prescriptions listed	Prescriptions listed in order	Pass
+10	Display dispensed medicines before processing	Option 9	Stack is empty	Stack is Empty! No dispensed medicines	Pass
+11	Process prescription	Option 8	Medicine moved to Stack, prescription removed	Prescription processed successfully	Pass
+12	Display dispensed medicines after processing	Option 9	Medicine 103 with qty 9 shown	Medicine 103 with qty 9 shown	Pass
+
+
+
+Conclusion
+
+The Pharmacy Order Desk project implements a console-based system for managing medicine records and prescriptions using data structures written manually in C++, without the STL. The system uses a Linked List to store medicine records in the order they were added, a Binary Search Tree to find medicines by their ID and prevent duplicate IDs, a circular Queue to process prescriptions in arrival order, and a Stack to keep a record of recently dispensed medicines.
+Through the project, the team applied the core operations of each structure, including insertion, search, update, deletion, and traversal. The tests confirmed that the main features work as intended, including adding and searching medicines, rejecting duplicate IDs, validating prescription quantities, processing prescriptions, and recording dispensed medicines. Each data structure was chosen to match the needs of the pharmacy workflow, and the work was divided among the six team members, with each person responsible for specific functions.
+The project also showed the trade-offs between data structures. The Linked List is simple to change but slow for searching, while the Binary Search Tree is faster for lookups when it is balanced. Working on these trade-offs gave the team practical experience with how data structure choices affect performance.
+
+Limitations
+
+The system has several limitations that should be considered when reviewing the project.
+The Binary Search Tree is not balanced. When medicines are added in sorted order, the tree becomes a chain, and search, insert, and delete take time proportional to the number of medicines instead of the logarithmic time expected from a balanced tree.
+The Linked List has no tail pointer, so inserting a new medicine requires walking through the whole list. Searching by ID in the Linked List is also linear.
+The Queue stores up to 100 prescriptions in a fixed array. Once it is full, no new prescriptions can be added until some are processed.
+The Stack stores up to 100 dispensed medicines. When it is full, the system cannot process any further prescriptions, even if the prescriptions themselves are valid.
+When a prescription is processed and the requested quantity is greater than the available stock, the program displays a message and leaves the prescription at the front of the Queue. This blocks any prescriptions behind it until the stock changes or the prescription is removed another way.
+The Stack's read-only functions, such as peek, display, and the check functions, receive the stack by value. This copies the whole array on each call, which is inefficient.
+The data is stored only in memory. When the program exits, all medicines, prescriptions, and dispensed records are lost.
+The BST traversal functions (In-Order, Pre-Order, and Post-Order) are implemented but are not connected to the main menu, so users cannot display the medicines in those orders from the program.
+The Medicine quantity is not checked against the amount dispensed when updating a medicine, so a quantity can be set to any value.
