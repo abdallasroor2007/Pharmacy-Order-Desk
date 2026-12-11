@@ -46,7 +46,7 @@ Task Distribution and Member Contributions
 
 Logine Hisham Mohamed : Logine created the Medicine structure, which holds each medicine's ID, name, price, and quantity. She also wrote the Linked List functions to insert a medicine and display all medicines. In addition, she wrote the BST search function, which finds a medicine by its ID using recursion.
 
-Maha Wael Abdelaziz : Maha built the Queue, which holds prescriptions. She wrote the functions to start the queue, add a prescription, remove one, look at the first one, display the queue, check if it is empty or full, and return its size. She also wrote the BST functions that check for a duplicate ID and insert a new medicine into the tree.
+Maha Wael Abdelaziz : Maha built the Queue, which holds prescriptions. She wrote the functions to add a prescription, remove one, look at the first one, display the queue, check if it is empty or full, and return its size. She also wrote the BST functions that check for a duplicate ID and insert a new medicine into the tree.
 
 Eman Mostafa Abdelaziz : Eman wrote the main menu in main.cpp and connected all the parts of the program together. She also wrote the recursive function that deletes a medicine from the BST.
 
