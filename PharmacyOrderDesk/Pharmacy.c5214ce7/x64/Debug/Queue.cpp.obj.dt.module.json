@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "Pharmacy.c5214ce7\\x64\\Debug\\Queue.cpp.obj.dt.obj",
+            "outputs": [
+                "Pharmacy.c5214ce7\\x64\\Debug\\Queue.cpp.obj.dt.module.json",
+                "Pharmacy.c5214ce7\\x64\\Debug\\Queue.cpp.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}

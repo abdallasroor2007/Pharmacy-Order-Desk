@@ -13,8 +13,6 @@ struct Queue {
     int front = -1;
     int rear = -1;
     int count = 0;
-
-    void initializeQueue();
     void enqueuePrescription(int prescriptionID, string patientName, int medicineID, int quantity);
     void dequeuePrescription();
     void peekPrescription();

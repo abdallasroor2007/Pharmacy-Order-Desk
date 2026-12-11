@@ -58,6 +58,8 @@ If you enter something that is not a number, the program asks you to enter a num
 5.Contributions
 
 
+5.Contributions
+
 1.Jana's Contribution:
 
 Stack Implementation
@@ -180,6 +182,21 @@ The Queue stores prescriptions in a circular array with a maximum capacity of 10
 6. isQueueFull: Returns true if the Queue has reached 100 prescriptions.
 
 7. queueSize: Returns the current number of prescriptions in the Queue.
+1. initializeQueue: Resets the Queue to an empty state (front = -1, rear = -1, count = 0).
+
+2. enqueuePrescription: Adds a new prescription to the end of the Queue. The program checks if the Queue is full and if the prescription ID already exists before adding it.
+
+3. dequeuePrescription: Removes the first prescription from the Queue. If the Queue is empty, a message is displayed.
+
+4. peekPrescription: Shows the first prescription in the Queue (ID, patient name, medicine ID, and quantity) without removing it.
+
+5. displayQueue: Shows all prescriptions stored in the Queue in the order they were added.
+
+6. isQueueEmpty: Returns true if the Queue has no prescriptions.
+
+7. isQueueFull: Returns true if the Queue has reached 100 prescriptions.
+
+8. queueSize: Returns the current number of prescriptions in the Queue.
 
 BST Functions (Medicine Search)
 
